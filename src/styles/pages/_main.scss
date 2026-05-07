@@ -1,0 +1,504 @@
+@use "../abstracts" as *;
+
+.main-visual {
+  position: relative;
+  width: 100%;
+  @include viewport-height();
+  overflow: hidden;
+
+  .main-swiper {
+    width: 100%;
+    height: 100%;
+  }
+
+  &__item {
+    position: relative;
+    width: 100%;
+    height: 100%;
+  }
+
+  &__picture {
+    display: block;
+    width: 100%;
+    height: 100%;
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.1);
+      transition: transform 3s ease-out;
+    }
+  }
+
+  &__content {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    color: color("white");
+    .static {
+      width: 100%;
+      padding-bottom: 5.5rem;
+    }
+  }
+  &__desc {
+    font-size: $font-size-desc;   
+    font-weight: $font-weight-medium; 
+    opacity: 0;
+    transform: translateY(5rem);
+    transition: all 0.5s ease 0.6s;    
+    @include text-gradient(color("grd"))
+  }
+
+  &__title {
+    font-size: $font-size-hero;
+    font-weight: $font-weight-bold;
+    line-height: $line-height-heading;
+    margin-top: 2rem;
+    margin-bottom: 2.4rem;
+    opacity: 0;
+    transform: translateY(5rem);
+    transition: all 0.5s ease 0.8s;
+  }
+ 
+  // 비활성 슬라이드: 텍스트를 즉시 숨김 (delay 없이 퇴장)
+  .swiper-slide:not(.swiper-slide-active) {
+    .main-visual__title,
+    .main-visual__desc {
+      transition-delay: 0s;
+    }
+  }
+
+  // 활성 슬라이드: 순차 진입 애니메이션
+  .swiper-slide-active {
+    .main-visual__title,
+    .main-visual__desc {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .main-visual__picture img {
+      transform: scale(1);
+    }
+  }
+
+  &__scroll-indicator {
+    position: absolute;
+    bottom: 5rem; // 하단에서 5rem 위로 배치
+    left: 50%;
+    transform: translateX(-50%); // 수평 중앙 정렬
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    gap: 1rem; // 마우스 아이콘과 텍스트 사이 간격
+
+    span {
+      position: relative;
+      display: block;
+      width: 2.4rem;
+      height: 4rem;
+      border: 2px solid color("surface");
+      border-radius: $radius-2xl;
+
+      // 마우스 휠
+      &::before {
+        content: "";
+        position: absolute;
+        top: 0.8rem;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 4px;
+        height: 8px;
+        background-color: color("surface");
+        border-radius: 2px;
+        animation: scrollWheel 1.5s infinite ease-out; // 휠 애니메이션 적용
+      }
+    }
+
+    p {
+      font-size: $font-size-sm;
+      font-weight: 500;
+      color: color("surface");
+    }
+  }
+
+  // 마우스 휠 스크롤 애니메이션
+  @keyframes scrollWheel {
+    0% {
+      top: 0.8rem;
+      opacity: 1;
+    }
+
+    100% {
+      top: 2.5rem; // 아래로 이동
+      opacity: 0;
+    }
+  }
+
+  &__controls {
+    position: absolute;
+    bottom: 50%;
+    left: 0;
+    width: 100%;
+    z-index: 10;
+    margin-bottom: -20%;
+    @include respond(lg) {
+        margin-bottom: -11%;
+    }
+  }
+
+  .swiper-pagination {
+    position: relative;
+    bottom: 0 !important;
+    display: flex;
+    gap: 1.4rem;
+    width: auto !important;
+
+    &-bullet {
+      width: 2rem;
+      height: 2rem;
+      background: transparent;
+      opacity: 0.5;
+      color: color("surface");
+      font-size: $font-size-lg;
+      font-weight: 600;
+      border-radius: 0;
+      margin: 0 !important;
+      transition: opacity 0.3s;
+      @include flex-c;
+      &::after {
+        content: "";
+        display: block;
+        width: 0.8rem;
+        height: 0.8rem;
+        background: color("surface");
+        border-radius: $radius-circle;
+        transition: all 0.3s;
+      }
+
+      &-active {
+        opacity: 1;
+        &::after {
+          content: "";
+          display: block;
+          width: 100%;
+          height: 100%;
+          background: transparent;
+          border: 3px solid color("surface");
+        }
+      }
+    }
+  }
+
+  .swiper-navigation {
+    display: none;
+    gap: 1rem;
+    button {
+      width: 4rem;
+      height: 4rem;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: $radius-circle;
+      position: relative;
+      margin: 0;
+      top: 0;
+
+      &::after {
+        font-size: $font-size-md;
+        color: color("surface");
+      }
+
+      &:hover {
+        background-color: rgba(255, 255, 255, 0.1);
+      }
+    }
+  }
+}
+
+.main-business {
+    background-color: #0d0d0d;
+    padding: 12rem 0 20rem;
+    color: $white;
+    .static {
+        position: relative;
+    }
+    .section-heading {        
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: flex-start;
+        gap: 2rem;
+        .category {            
+            font-size: $font-size-lg;
+            @include text-gradient(color("grd"));
+        }
+        .title {
+            font-size: $font-size-3xl;
+        }
+
+        @include respond(lg) {
+            position: absolute;
+            top: -6rem;
+            left: 0;
+            width: 50%;
+            gap:3.2rem;
+        }
+       
+    }    
+}
+
+.product-grid {
+    display:flex;
+    flex-direction: column;
+    gap: 4rem;
+    margin-top: 4rem;
+    @include respond(lg) {
+       display: grid;
+	   grid-template-columns: repeat(2, 1fr); 
+       gap : 16rem;
+       margin-top: 0;
+    }
+    
+}
+
+.img-box {    
+    aspect-ratio: 1 / 1;
+    border-radius: $radius-xl;
+    overflow: hidden;
+    transition: border-radius 0.3s;
+    img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.3s;
+    }
+}
+
+.product-card {
+    &:hover {
+        .img-box {
+            border-radius: $radius-3xl;
+            img {
+                transform: scale(1.05);
+            }
+        }
+        .info {
+            padding-left: 5rem;
+            padding-right: 5rem;
+            .btn-more {
+                right: 4rem;
+            }
+        }
+        
+    }
+
+    .info {
+        position: relative;
+        margin-top: 4rem;
+        transition: padding 0.3s;
+        h3 {
+            font-size : $font-heading-lg;
+            font-weight: $font-weight-bold;
+            width: calc(100% - 6rem);
+        }
+        p {
+            font-size: $font-caption-lg;
+            width: calc(100% - 6rem);
+        }
+        .btn-more {
+            position: absolute;
+            top: 50%;
+            right: 0;
+            transform: translateY(-50%);
+            transition: right 0.3s;
+        }
+    }
+
+    @include respond(lg) {
+        &:first-child {
+            margin-top: 60rem;
+        }
+        &:last-child:nth-child(odd) {
+            grid-column: 2;
+            margin-top:-60rem;
+        }    
+        &:nth-child(4) {
+            margin-top:-60rem;
+        }
+    }
+    
+}
+
+.main-place {
+    background:color("grd");
+    height: 108rem;
+    padding: 12rem 0 9rem;
+
+    .section-heading {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 2rem;
+        .category {            
+            font-size: $font-size-xl;
+            color: color("white");
+            &::after {
+                content: "";
+                display: block;
+                width: 100%;
+                height: 2px;
+                background-color: color("white");
+                margin-top: 0.5rem;
+            }
+        }
+        .title {
+            font-size: $font-size-3xl;
+            color: color("white");
+        }
+    }
+    .place-swiper {
+        margin-top: 6rem;
+        position: relative;
+        padding-bottom: 9rem;
+        .swiper-slide {
+            width : auto;
+        }
+        .img__frame {
+            max-width: 136rem;
+            border-radius: $radius-2xl;
+            border-radius: $radius-xl;
+        }
+
+        .swiper-pagination {
+            @include flex-c;
+            gap: 1.4rem;
+            &-bullet {
+                width: 2rem;
+                height: 2rem; 
+                opacity: 1;
+                background-color: transparent;
+                @include flex-c;
+                &::after {
+                    content: "";
+                    display: block;
+                    width: 0.8rem;
+                    height: 0.8rem;
+                    background-color: color("white");
+                    border-radius: $radius-circle;
+                    transition: all 0.3s;
+                }
+               &-active {
+                    &::after {                   
+                        width: 100%;
+                        height: 100%;
+                        background-color: transparent;
+                        border: 3px solid color("white");
+                    }
+               }
+            }
+
+           
+        }
+
+        .swiper-button-prev,
+        .swiper-button-next {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 6rem;
+            height: 6rem;            
+            border-radius: $radius-circle;
+            background-color: rgba(255, 255, 255, 0.3);
+            color: color("white");
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0.7;
+            transition: opacity 0.3s;
+            &::after {
+                font-size: $font-size-lg;
+            }
+            &:hover {
+                opacity: 1;
+            }
+        }
+        .swiper-button-prev {
+            left: 50%;
+            margin-left: -65rem;
+        }
+        .swiper-button-next {
+            right: 50%;
+            margin-right: -65rem;
+        }
+    }   
+}
+
+.main-news {
+    padding: 12rem 0;
+    h3 {
+        font-size: $font-size-hero;
+        font-weight: $font-weight-bold;
+        margin-bottom: 4rem;
+    }
+}
+
+
+
+.my-todo-wrap {
+  max-width: 64rem;
+  padding: 4rem;
+  margin:0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+
+  .total {
+    width: 100%;
+    display: flex;
+    justify-content: flex-end;
+    gap: 1rem;
+  }
+}
+.add-todo-form {
+  @include flex-c;
+  gap: 1rem;
+  width: 100%;
+}
+.todo-lists {
+  width: 100%;
+  li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    border: 1px solid #ddd;
+    padding: 2rem;
+    border-radius: 1rem;
+    &.end {
+      background:#f4f4f4;
+      opacity: 0.5;
+    }
+  }
+  li + li {
+    margin-top: 2rem;
+  }
+  .btns {
+    display: flex;
+    gap: 1rem;
+    width:7rem;
+  }
+  .todo-text {
+    width: calc(100% - 7rem);
+  }
+}
+.filters {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+}
