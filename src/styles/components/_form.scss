@@ -183,6 +183,11 @@ select {
   }
 }
 
+.end .form-check label {
+    text-decoration: line-through;
+    opacity: 0.5;
+}
+
 .form-checks {
     display: flex;
     gap: 1.2rem;

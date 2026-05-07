@@ -1,4 +1,5 @@
 import { useState } from "react"
+import Button from "./ui/Button"
 
 
 interface Props {
@@ -24,7 +25,7 @@ export default function TodoInput({onAdd}: Props) {
                 onKeyDown={(e) => { if (e.key === 'Enter') handleAdd(); }} 
                 className="form-input"
             />
-            <button onClick={handleAdd} className="btn-primary btn-lg">Add</button>
+            <Button variant="primary" size="lg" onClick={handleAdd}>Add</Button>
         </div>
     )
 }

@@ -1,6 +1,7 @@
 import { useState, useRef, useEffect } from "react";
 import type { Todo } from "../types/todo";
 import { X, SquarePen } from 'lucide-react';
+import Checkbox from "./ui/Checkbox";
 
 interface Props {
     todo: Todo;
@@ -45,16 +46,12 @@ export default function TodoItem({todo, onToggle, onDelete, onEdit} : Props) {
                     className="form-input"
                 />
             ) : (
-                <span
-                    onClick={() => onToggle(todo.id)}
-                    style={{
-                        textDecoration: todo.completed ? "line-through" : "none",
-                        cursor: "pointer"
-                    }}
-                    className="todo-text"
-                >
-                    {todo.text}
-                </span>
+                <Checkbox
+                    id={`todo-${todo.id}`}
+                    checked={todo.completed}
+                    onChange={() => onToggle(todo.id)}
+                    label={todo.text}
+                />
             )}
             <div className="btns">
                 <button onClick={() => setIsEditing(true)} aria-label="수정">
